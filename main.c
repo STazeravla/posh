@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-
+#include <limits.h> 
 
 void posh_loop(void);
 char *posh_read_line(void);
@@ -159,15 +159,23 @@ int posh_execute(char **args)
   return posh_launch(args);
 }
 
+void print_prompt(void) {
+    char cwd[PATH_MAX];
+    if (getcwd(cwd, sizeof(cwd)) != NULL) {
+        printf("\033[1;32mSTazeravla@PochoOS\033[0m:\033[1;34m%s\033[0m$ ", cwd);
+    } else {
+        printf("posh> ");
+    }
+    fflush(stdout);
+}
+
 void posh_loop(void){
   char *line;
   char **args;
   int status;
 
   do {
-    char cwd[1024];
-    getcwd(cwd, sizeof(cwd));
-    printf("\033[1;32mposh@PochoOS\033[0m:\033[1;34m%s\033[0m$ ", cwd);
+    print_prompt();
     line = posh_read_line();
     args = posh_split_line(line);
     status = posh_execute(args);
