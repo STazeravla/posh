@@ -165,7 +165,9 @@ void posh_loop(void){
   int status;
 
   do {
-    printf("> ");
+    char cwd[1024];
+    getcwd(cwd, sizeof(cwd));
+    printf("\033[1;32mposh@PochoOS\033[0m:\033[1;34m%s\033[0m$ ", cwd);
     line = posh_read_line();
     args = posh_split_line(line);
     status = posh_execute(args);
