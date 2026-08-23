@@ -4,9 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-/*
-  1. Declaraciones de prototipos de funciones
-*/
+
 void posh_loop(void);
 char *posh_read_line(void);
 char **posh_split_line(char *line);
@@ -17,9 +15,6 @@ int posh_cd(char **args);
 int posh_help(char **args);
 int posh_exit(char **args);
 
-/*
-  2. Lista de comandos integrados (Built-ins)
-*/
 char *builtin_str[] = {
   "cd",
   "help",
@@ -36,9 +31,7 @@ int posh_num_builtins(void) {
   return sizeof(builtin_str) / sizeof(char *);
 }
 
-/*
-  3. Implementación de Built-ins
-*/
+
 int posh_cd(char **args)
 {
   if (args[1] == NULL) {
@@ -71,9 +64,7 @@ int posh_exit(char **args)
   return 0;
 }
 
-/*
-  4. Lógica de lectura y procesamiento
-*/
+
 char *posh_read_line(void)
 {
   char *line = NULL;
@@ -132,16 +123,16 @@ int posh_launch(char **args)
 
   pid = fork();
   if (pid == 0) {
-    // Proceso Hijo
-    if (execvp(args[0], args) == -1) {
+
+     if (execvp(args[0], args) == -1) {
       perror("posh");
     }
     exit(EXIT_FAILURE);
   } else if (pid < 0) {
-    // Error al hacer fork
+
     perror("posh: error al crear proceso");
   } else {
-    // Proceso Padre
+
     do {
       waitpid(pid, &status, WUNTRACED);
     } while (!WIFEXITED(status) && !WIFSIGNALED(status));
@@ -155,7 +146,7 @@ int posh_execute(char **args)
   int i;
 
   if (args[0] == NULL) {
-    // Comando vacio
+
     return 1;
   }
 
@@ -174,10 +165,7 @@ void posh_loop(void){
   int status;
 
   do {
-    // Ejemplo de prompt dinámico con color
-    char cwd[1024];
-    getcwd(cwd, sizeof(cwd));
-    printf("\033[1;32mposh@PochoOS\033[0m:\033[1;34m%s\033[0m$ ", cwd);
+    printf("> ");
     line = posh_read_line();
     args = posh_split_line(line);
     status = posh_execute(args);
@@ -187,9 +175,6 @@ void posh_loop(void){
   } while(status);
 }
 
-/*
-  5. Punto de entrada principal
-*/
 int main(int argc, char **argv) {
   posh_loop();
   return EXIT_SUCCESS;
