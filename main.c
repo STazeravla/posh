@@ -1,3 +1,6 @@
+#define _POSIX_C_SOURCE 200809L
+#define _XOPEN_SOURCE 700
+
 #include <sys/wait.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -46,6 +49,7 @@ int posh_cd(char **args)
 
 int posh_help(char **args)
 {
+  (void)args;  
   int i;
   printf("PochoOS's posh (v0.1)\n");
   printf("Escribe el nombre de un programa y sus argumentos, luego presiona Enter.\n");
@@ -61,6 +65,7 @@ int posh_help(char **args)
 
 int posh_exit(char **args)
 {
+    (void)args;
   return 0;
 }
 
@@ -68,7 +73,7 @@ int posh_exit(char **args)
 char *posh_read_line(void)
 {
   char *line = NULL;
-  ssize_t bufsize = 0; 
+  size_t bufsize = 0; 
 
   if (getline(&line, &bufsize, stdin) == -1){
     if (feof(stdin)) {
@@ -186,6 +191,8 @@ void posh_loop(void){
 }
 
 int main(int argc, char **argv) {
+    (void)argc;
+    (void)argv;
   posh_loop();
   return EXIT_SUCCESS;
 }
