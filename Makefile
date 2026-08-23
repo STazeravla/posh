@@ -2,6 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=c11
 TARGET = posh
 SRCS = main.c
+PREFIX ?= /usr/local
 
 all: $(TARGET)
 
@@ -11,4 +12,11 @@ $(TARGET): $(SRCS)
 clean:
 	rm -f $(TARGET)
 
-.PHONY: all clean
+install: $(TARGET)
+	install -d $(DESTDIR)$(PREFIX)/bin
+	install -m 755 $(TARGET) $(DESTDIR)$(PREFIX)/bin/
+
+uninstall:
+	rm -f $(DESTDIR)$(PREFIX)/bin/$(TARGET)
+
+.PHONY: all clean install uninstall
