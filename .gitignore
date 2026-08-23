@@ -1,0 +1,4 @@
+# Ejecutables
+posh
+*.o
+*.out
